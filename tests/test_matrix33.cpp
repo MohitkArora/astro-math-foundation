@@ -1,14 +1,19 @@
 #include "astro/matrix33.hpp"
 #include "astro/vector3.hpp"
 #include <iostream>
+#include <cmath>
 
 int main() {
-	astro::Matrix33 I;  //Identity Matrix
-	astro::Vector3 v(1.0,  2.0, 3.0);
+    // 90 degrees in radians
+    double angle = 3.1415926535 / 2.0;
 
-	astro::Vector3 result = I * v;
-	
-	std::cout << "Result: " << result.x << "," << result.y << "," <<result.z << std::endl;
+    astro::Matrix33 R = astro::Matrix33::rotationZ(angle);
+    astro::Vector3 v(1.0, 0.0, 0.0);
 
-	return 0;
+    astro::Vector3 result = R * v;
+
+    std::cout << "After 90 degree rotation around Z:" << std::endl;
+    result.print();
+
+    return 0;
 }	 

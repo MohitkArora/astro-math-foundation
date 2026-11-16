@@ -1,5 +1,6 @@
 #pragma once
 #include "astro/vector3.hpp"
+#include <cmath>
 
 namespace astro {
 
@@ -53,5 +54,16 @@ Matrix33 operator*(const Matrix33& other) const {
 	}
 	return result;
 	}
+//Create a rotation matrix around the Z-axis (angle in radians)
+ static Matrix33 rotationZ(double angle) {
+	double c = std::cos(angle);
+	double s = std::sin(angle);
+	return Matrix33(
+		c, -s, 0.0,
+		s ,c, 0.0,
+		0.0, 0.0, 1.0
+	);
+}
+
 };
 } //namespace astro

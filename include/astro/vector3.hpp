@@ -1,6 +1,7 @@
 #pragma once 
 
 #include <cmath>
+#include <iostream>
 
 namespace astro{
 
@@ -56,6 +57,11 @@ public:
 			    x * other.y - y * other.x
 		); 
 
+		}
+
+		//Print the vector 
+		void print() const{
+			std::cout << "(" << x << ", " << y << ", " << z << ")" << std::endl;
 		}
 
 
