@@ -25,7 +25,7 @@ public:
 
 		// Subtract two vectors
 		Vector3 operator-(const Vector3& other) const {
-		return Vector3(x - other.y, y - other.y, z - other.z);
+		return Vector3(x - other.x, y - other.y, z - other.z);
 
       		}
 
@@ -55,9 +55,18 @@ public:
 			    y * other.z - z * other.y,
 			    z * other.x - x * other.z,
 			    x * other.y - y * other.x
-		); 
-
+		);
 		}
+
+		// Return a unit vector in the same direction
+		Vector3 normalized() const {
+  		      double n = norm();
+        	      if (n > 0.0) {
+            			return Vector3(x / n, y / n, z / n);
+        	      }
+        	      return Vector3(0.0, 0.0, 0.0);
+    		} 
+
 
 		//Print the vector 
 		void print() const{
@@ -66,6 +75,5 @@ public:
 
 
 };  // this closes the class
-
 } // this closes the namespace astro 
 
