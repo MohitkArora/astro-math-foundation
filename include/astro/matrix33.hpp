@@ -63,7 +63,26 @@ Matrix33 operator*(const Matrix33& other) const {
 		s ,c, 0.0,
 		0.0, 0.0, 1.0
 	);
-}
-
+	}
+// Create a rotation matrix around the X axis (angle in radians)
+    static Matrix33 rotationX(double angle) {
+        double c = std::cos(angle);
+        double s = std::sin(angle);
+        return Matrix33(
+            1.0, 0.0, 0.0,
+            0.0,  c, -s,
+            0.0,  s,  c
+        );
+    }
+    // Create a rotation matrix around the Y axis (angle in radians)
+    static Matrix33 rotationY(double angle) {
+        double c = std::cos(angle);
+        double s = std::sin(angle);
+        return Matrix33(
+             c, 0.0, s,
+            0.0, 1.0, 0.0,
+            -s, 0.0, c
+        );
+    }
 };
 } //namespace astro
